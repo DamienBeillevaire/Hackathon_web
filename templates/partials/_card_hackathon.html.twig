@@ -1,0 +1,11 @@
+<article class="card p-4 space-y-2">
+    {% if loop is defined and loop.first %}
+        <span style="background-color: hotpink; border-radius: 3px; font-size: 0.8em">Nouveau</span>
+    {% endif %}
+    <h3 class="text-lg font-semibold">{{ h.theme }}</h3>
+    <p class="text-sm text-slate-400">{{ h.ville }} — {{ h.lieu }}</p>
+    <p class="text-sm">
+        Du {{ h.debut|date('d/m H:i') }} au {{ h.fin|date('d/m H:i') }}
+    </p>
+    <a class="btn btn-primary" href="{{ path('app_demo') }}#h{{ h.id }}">Détails</a>
+</article>
