@@ -1,0 +1,26 @@
+<div data-controller="card" class="[perspective:1000px] cursor-pointer" data-action="click->flip#toggle">
+
+    <article data-flip-target="inner"
+             class="relative transition-transform duration-700 [transform-style:preserve-3d] w-full h-full rounded-md">
+
+        {# FACE AVANT #}
+        <div class=" inset-0 p-4 space-y-2 rounded-md border border-solid bg-white backface-hidden">
+            {% if loop is defined and loop.first %}
+                <span style="background-color: hotpink; border-radius: 3px; font-size: 0.8em">Nouveau</span>
+            {% endif %}
+            <h3 class="text-lg font-semibold">{{ h.theme }}</h3>
+            <p class="text-sm text-slate-400">{{ h.ville }} — {{ h.lieu }}</p>
+            <p class="text-sm">
+                Du {{ h.debut|date('d/m H:i') }} au {{ h.fin|date('d/m H:i') }}
+            </p>
+            <a class="btn btn-primary" href="{{ path('app_demo') }}#h{{ h.id }}">Détails</a>
+        </div>
+
+        {# FACE ARRIÈRE #}
+        <div class="absolute inset-0 p-4 rounded-md border border-solid bg-blue-600 text-white [transform:rotateY(180deg)] backface-hidden">
+            <h3 class="text-lg font-semibold">Détails supplémentaires</h3>
+            <p class="text-sm">Ajoute ici le contenu du dos de la carte.</p>
+        </div>
+
+    </article>
+</div>

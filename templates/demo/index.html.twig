@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+{% import 'macros/_ui.twig' as ui %}
+
+{% block title %}
+    {{ titre_page }}
+{% endblock %}
+
+{% block body %}
+    {{ ui.badge('Inscrivez-vous !') }}
+    <div class="flex flex-col items-center justify-center min-h-screen">
+        <h1 class="text-4xl font-bold text-blue-600">{{ "now"|date('d/m/Y') }}</h1>
+        {% set note = 'twig est cool' %}
+        <p>{{ note|upper }}</p>
+        <p>------------------------------------------</p>
+
+        {% if connected == true %}
+            <p>Bienvenue !</p>
+        {% else %}
+            <a href="">Se connecter</a>
+        {% endif %}
+        {% if hackathons is empty %}
+            <p>Aucun événement</p>
+        {% else %}
+            <h1> Liste des hackathons </h1>
+            <ul>
+            {% for h in hackathons %}
+
+                    <p>Hackathon numéro : {{ h.id }} | theme : {{ h.theme }}</p>
+                    <li>
+                    {% if h.affiche is defined and h.affiche is not null%}
+                        <p>Affiche disponible</p>
+                    {% else %}
+                        <p>Pas d'affiche disponible</p>
+                    {% endif %}
+                    </li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+
+        <p>------------------------------------------</p>
+        <h1> Liste des hackathons </h1>
+        <h2>{{ hackathons|length }} événements en liste</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for h in hackathons %}
+                {% include 'partials/_card_hackathon.html.twig' with { h: h } %}
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}
