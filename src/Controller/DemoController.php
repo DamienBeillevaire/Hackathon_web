@@ -30,6 +30,16 @@ final class DemoController extends AbstractController
         'places' => 80,
         'affiche' => null,
         ],
+        [
+            'id' => 3,
+            'theme' => 'Cyber & Santé',
+            'ville' => 'Rennes',
+            'lieu'  => 'Campus Numérique',
+            'debut' => new \DateTimeImmutable('2025-12-05 09:00'),
+            'fin'   => new \DateTimeImmutable('2025-12-06 18:00'),
+            'places' => 80,
+            'affiche' => null,
+        ],
         ];
         return $this->render('demo/index.html.twig', [
         'titre_page' => 'Liste des hackathons',

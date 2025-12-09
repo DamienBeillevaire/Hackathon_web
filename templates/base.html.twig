@@ -3,15 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <title>{% block title %}Hackathon{% endblock %}</title>
 </head>
-<body class="min-h-screen bg-pink-700 text-zinc-50">
+<body class="min-h-screen">
 <header class="border-b border-zinc-800">
     <div class="mx-auto max-w-6xl p-4 flex items-center justify-between">
     </div>
 </header>
 <main class="mx-auto max-w-6xl p-4">
     {% block body %}{% endblock %}
+    {% block importmap %} {{ importmap('app') }} {% endblock %}
 </main>
 </body>
 </html>

@@ -1,0 +1,39 @@
+{% extends 'base.html.twig' %}
+{% block title %}Hackathons à venir{% endblock %}
+
+{% block body %}
+    <section class="space-y-6">
+        <header class="space-y-2">
+            <h1 class="headline">Les Hackathons à venir 🚀</h1>
+            <p class="muted">Rejoignez les plus grands défis Tech de France</p>
+        </header>
+
+        {% if hackathons is empty %}
+            <div class="card p-6">
+                <p class="muted">Aucun événement pour le moment.</p>
+            </div>
+        {% else %}
+            <div class="grid grid-auto grid-gap grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {% for h in hackathons %}
+                    <article class="card p-5 space-y-2 hover:-translate-y-1 hover:shadow-2xl transition transform outline backcard">
+                        <h2 class="text-xl font-semibold">
+                            {{ h.theme ?? 'Hackathon sans titre' }}
+                        </h2>
+                        <p class="muted text-sm">
+                            {{ h.ville ?? 'Ville inconnue' }} – {{ h.lieu ?? 'Lieu à venir' }}
+                        </p>
+                        <p class="text-sm">
+                            Du
+                            {{ h.dateHeureDebut|date('d/m/Y H:i') }}
+                            au
+                            {{ h.dateHeureFin|date('d/m/Y H:i') }}
+                        </p>
+                        <p class="text-sm">
+                            {{ h.organisateur.nom ?? ('Pas d\'organisateur connu') }}
+                        </p>
+                    </article>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}
